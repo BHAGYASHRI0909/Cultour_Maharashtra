@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourist Dashboard - CulTour Maharashtra</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-orange-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">CulTour Maharashtra</a>
+            <div class="flex items-center space-x-4">
+                <span id="user-name" class="hidden md:inline">Welcome, User</span>
+                <button id="logout-btn" class="bg-white text-orange-600 hover:bg-gray-100 px-4 py-2 rounded-lg font-medium">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-8">Tourist Dashboard</h1>
+        
+        <!-- Tabs -->
+        <div class="mb-8 border-b border-gray-200">
+            <ul class="flex flex-wrap -mb-px text-sm font-medium text-center">
+                <li class="mr-2">
+                    <button class="tab-btn active inline-block p-4 border-b-2 border-orange-600 rounded-t-lg" data-tab="search">
+                        Search Guides
+                    </button>
+                </li>
+                <li class="mr-2">
+                    <button class="tab-btn inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300" data-tab="bookings">
+                        My Bookings
+                    </button>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Tab Content -->
+        <div class="tab-content" id="search-tab">
+            <!-- Search Filters -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                <h2 class="text-xl font-semibold mb-4">Find a Guide</h2>
+                <form id="search-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label for="region" class="block text-sm font-medium text-gray-700 mb-1">Region</label>
+                        <select id="region" name="region" class="w-full p-2 border rounded-md">
+                            <option value="">All Regions</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Nagpur">Nagpur</option>
+                            <option value="Aurangabad">Aurangabad</option>
+                            <option value="Nashik">Nashik</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="category" class="block text-sm font-medium text-gray-700 mb-1">Tour Category</label>
+                        <select id="category" name="category" class="w-full p-2 border rounded-md">
+                            <option value="">All Categories</option>
+                            <option value="Heritage">Heritage</option>
+                            <option value="Food Walk">Food Walk</option>
+                            <option value="Nature">Nature</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Religious">Religious</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="language" class="block text-sm font-medium text-gray-700 mb-1">Language</label>
+                        <select id="language" name="language" class="w-full p-2 border rounded-md">
+                            <option value="">All Languages</option>
+                            <option value="English">English</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Marathi">Marathi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="date" class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                        <input type="date" id="date" name="date" class="w-full p-2 border rounded-md">
+                    </div>
+                    <div class="md:col-span-2 lg:col-span-4 flex justify-end">
+                        <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-6 rounded-lg transition duration-300">
+                            Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Search Results -->
+            <div id="search-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <p class="text-gray-500 col-span-full text-center py-8">Use the search filters above to find guides</p>
+            </div>
+        </div>
+        
+        <div class="tab-content hidden" id="bookings-tab">
+            <!-- My Bookings -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="p-6 border-b">
+                    <h2 class="text-xl font-semibold">My Bookings</h2>
+                </div>
+                <div id="bookings-container" class="divide-y">
+                    <div class="p-8 text-center text-gray-500">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-600 mx-auto mb-4"></div>
+                        <p>Loading your bookings...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold" id="modal-title">Book a Guide</h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <form id="booking-form" class="p-6">
+                <!-- Error Message -->
+                <div id="modal-error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
+                
+                <!-- Success Message -->
+                <div id="modal-success" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4"></div>
+                
+                <input type="hidden" id="guide-id">
+                
+                <div class="mb-4">
+                    <label for="booking-date" class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                    <input type="date" id="booking-date" name="date" required class="w-full p-2 border rounded-md">
+                </div>
+                
+                <div class="mb-4">
+                    <label for="booking-time" class="block text-sm font-medium text-gray-700 mb-1">Start Time</label>
+                    <input type="time" id="booking-time" name="start_time" required class="w-full p-2 border rounded-md">
+                </div>
+                
+                <div class="mb-4">
+                    <label for="booking-duration" class="block text-sm font-medium text-gray-700 mb-1">Duration (hours)</label>
+                    <select id="booking-duration" name="duration" required class="w-full p-2 border rounded-md">
+                        <option value="1">1 hour</option>
+                        <option value="2">2 hours</option>
+                        <option value="3">3 hours</option>
+                        <option value="4">4 hours</option>
+                        <option value="5">5 hours</option>
+                        <option value="6">6 hours</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="booking-group-size" class="block text-sm font-medium text-gray-700 mb-1">Group Size</label>
+                    <input type="number" id="booking-group-size" name="group_size" min="1" required class="w-full p-2 border rounded-md">
+                    <p class="text-sm text-gray-500 mt-1">Maximum: <span id="max-group-size">10</span></p>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="booking-meeting-point" class="block text-sm font-medium text-gray-700 mb-1">Meeting Point</label>
+                    <input type="text" id="booking-meeting-point" name="meeting_point" required class="w-full p-2 border rounded-md">
+                </div>
+                
+                <div class="mb-6">
+                    <label for="booking-note" class="block text-sm font-medium text-gray-700 mb-1">Note (Optional)</label>
+                    <textarea id="booking-note" name="note" rows="3" class="w-full p-2 border rounded-md"></textarea>
+                </div>
+                
+                <div class="flex justify-end">
+                    <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-6 rounded-lg transition duration-300">
+                        Book Now
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-4">CulTour Maharashtra</h3>
+                    <p class="text-gray-400">Connecting tourists with authentic local experiences.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <p class="text-gray-400">Email: info@cultourmaharashtra.com</p>
+                    <p class="text-gray-400">Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 CulTour Maharashtra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/api.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/tourist.js"></script>
+</body>
+</html>

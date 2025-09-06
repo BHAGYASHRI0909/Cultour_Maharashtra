@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CulTour Maharashtra</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-orange-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">CulTour Maharashtra</a>
+            <div class="space-x-4">
+                <a href="login.html" class="hover:underline">Login</a>
+                <a href="register.html" class="bg-white text-orange-600 hover:bg-gray-100 px-4 py-2 rounded-lg font-medium">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="container mx-auto px-4 py-16">
+        <div class="max-w-md mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-orange-600 text-white py-4 px-6">
+                <h2 class="text-2xl font-bold">Welcome Back</h2>
+                <p class="text-orange-100">Login to your account</p>
+            </div>
+            
+            <form id="login-form" class="py-6 px-8">
+                <!-- Error Message -->
+                <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
+                
+                <!-- Email Field -->
+                <div class="mb-4">
+                    <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                    <input type="email" id="email" name="email" required
+                        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                        placeholder="Enter your email">
+                </div>
+                
+                <!-- Password Field -->
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-700 font-medium mb-2">Password</label>
+                    <input type="password" id="password" name="password" required
+                        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                        placeholder="Enter your password">
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit"
+                    class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                    Login
+                </button>
+                
+                <!-- Register Link -->
+                <p class="text-center mt-4 text-gray-600">
+                    Don't have an account? <a href="register.html" class="text-orange-600 hover:underline">Register here</a>
+                </p>
+            </form>
+            
+            <!-- Test Accounts Section -->
+            <div class="bg-gray-50 p-4 border-t">
+                <h3 class="font-semibold text-gray-700 mb-2">Test Accounts</h3>
+                <div class="space-y-2 text-sm">
+                    <div class="p-2 border rounded bg-white cursor-pointer hover:bg-gray-50">
+                        <p><strong>Tourist:</strong> tourist@example.com</p>
+                        <p><strong>Password:</strong> tourist123</p>
+                    </div>
+                    <div class="p-2 border rounded bg-white cursor-pointer hover:bg-gray-50">
+                        <p><strong>Guide:</strong> guide@example.com</p>
+                        <p><strong>Password:</strong> guide123</p>
+                    </div>
+                    <div class="p-2 border rounded bg-white cursor-pointer hover:bg-gray-50">
+                        <p><strong>Admin:</strong> admin@cultourmaharashtra.com</p>
+                        <p><strong>Password:</strong> admin123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-4">CulTour Maharashtra</h3>
+                    <p class="text-gray-400">Connecting tourists with authentic local experiences.</p>
+                </div>
+                <div class="mb-6 md:mb-0">
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white">Login</a></li>
+                        <li><a href="register.html" class="text-gray-400 hover:text-white">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <p class="text-gray-400">Email: info@cultourmaharashtra.com</p>
+                    <p class="text-gray-400">Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 CulTour Maharashtra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/api-helpers.js"></script>
+    <script src="scripts/api.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/login.js"></script>
+</body>
+</html>

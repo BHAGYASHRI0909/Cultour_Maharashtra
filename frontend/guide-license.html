@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide License Verification - CulTour Maharashtra</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-orange-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">CulTour Maharashtra</a>
+            <div class="space-x-4" id="nav-links">
+                <!-- Dynamic navigation links will be inserted here -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- License Verification Form -->
+    <div class="container mx-auto px-4 py-16">
+        <div class="max-w-md mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-orange-600 text-white py-4 px-6">
+                <h2 class="text-2xl font-bold">Guide License Verification</h2>
+                <p class="text-orange-100">Please verify your guide license to continue</p>
+            </div>
+            
+            <form id="license-form" class="py-6 px-8">
+                <!-- Error Message -->
+                <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
+                
+                <!-- Success Message -->
+                <div id="success-message" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4"></div>
+                
+                <!-- License Number Field -->
+                <div class="mb-4">
+                    <label for="license-number" class="block text-gray-700 font-medium mb-2">Guide License Number</label>
+                    <input type="text" id="license-number" name="license-number" required
+                        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                        placeholder="Enter your guide license number">
+                </div>
+                
+                <!-- Issuing Authority Field -->
+                <div class="mb-4">
+                    <label for="issuing-authority" class="block text-gray-700 font-medium mb-2">Issuing Authority</label>
+                    <select id="issuing-authority" name="issuing-authority" required
+                        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <option value="">Select issuing authority</option>
+                        <option value="Maharashtra Tourism Development Corporation">Maharashtra Tourism Development Corporation</option>
+                        <option value="Ministry of Tourism, Government of India">Ministry of Tourism, Government of India</option>
+                        <option value="Archaeological Survey of India">Archaeological Survey of India</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <!-- Issue Date Field -->
+                <div class="mb-4">
+                    <label for="issue-date" class="block text-gray-700 font-medium mb-2">Issue Date</label>
+                    <input type="date" id="issue-date" name="issue-date" required
+                        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+                
+                <!-- Expiry Date Field -->
+                <div class="mb-6">
+                    <label for="expiry-date" class="block text-gray-700 font-medium mb-2">Expiry Date</label>
+                    <input type="date" id="expiry-date" name="expiry-date" required
+                        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit"
+                    class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                    Verify License
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-4">CulTour Maharashtra</h3>
+                    <p class="text-gray-400">Connecting tourists with authentic local experiences.</p>
+                </div>
+                <div class="mb-6 md:mb-0">
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white">Login</a></li>
+                        <li><a href="register.html" class="text-gray-400 hover:text-white">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <p class="text-gray-400">Email: info@cultourmaharashtra.com</p>
+                    <p class="text-gray-400">Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 CulTour Maharashtra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/api.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/guide-license.js"></script>
+</body>
+</html>

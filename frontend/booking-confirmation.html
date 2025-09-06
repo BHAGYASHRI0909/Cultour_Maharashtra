@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - CulTour Maharashtra</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-orange-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">CulTour Maharashtra</a>
+            <div class="flex items-center space-x-4" id="nav-links">
+                <!-- Dynamic navigation links will be inserted here -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Confirmation Content -->
+    <div class="container mx-auto px-4 py-16">
+        <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-green-600 text-white py-6 px-6 text-center">
+                <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <h2 class="text-3xl font-bold">Booking Confirmed!</h2>
+                <p class="text-green-100 mt-2">Your tour has been successfully booked</p>
+            </div>
+            
+            <div class="p-8">
+                <div id="booking-details">
+                    <h3 class="text-xl font-semibold mb-4">Booking Details</h3>
+                    <div class="space-y-4">
+                        <div class="flex flex-col md:flex-row md:justify-between">
+                            <p class="text-gray-600">Guide:</p>
+                            <p class="font-medium" id="guide-name">Loading...</p>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:justify-between">
+                            <p class="text-gray-600">Date:</p>
+                            <p class="font-medium" id="booking-date">Loading...</p>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:justify-between">
+                            <p class="text-gray-600">Time:</p>
+                            <p class="font-medium" id="booking-time">Loading...</p>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:justify-between">
+                            <p class="text-gray-600">Duration:</p>
+                            <p class="font-medium" id="booking-duration">Loading...</p>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:justify-between">
+                            <p class="text-gray-600">Group Size:</p>
+                            <p class="font-medium" id="booking-group-size">Loading...</p>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:justify-between">
+                            <p class="text-gray-600">Meeting Point:</p>
+                            <p class="font-medium" id="booking-meeting-point">Loading...</p>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:justify-between">
+                            <p class="text-gray-600">Total Amount:</p>
+                            <p class="font-medium" id="booking-amount">Loading...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-4 bg-blue-50 rounded-lg">
+                        <p class="text-blue-800">
+                            <strong>Note:</strong> A confirmation email has been sent to your registered email address.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 flex justify-center">
+                        <a href="tourist-dashboard.html" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                            Go to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-4">CulTour Maharashtra</h3>
+                    <p class="text-gray-400">Connecting tourists with authentic local experiences.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <p class="text-gray-400">Email: info@cultourmaharashtra.com</p>
+                    <p class="text-gray-400">Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 CulTour Maharashtra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+undefined
+</body>
+</html>

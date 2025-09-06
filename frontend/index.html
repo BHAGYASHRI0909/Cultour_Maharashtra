@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CulTour Maharashtra - Discover Maharashtra with Local Guides</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hero-section {
+            background-image: url('https://images.unsplash.com/photo-1567157577867-05ccb1388e66?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Hide Google’s default widget */
+        .goog-te-banner-frame.skiptranslate,
+        .goog-te-gadget-icon,
+        .goog-te-gadget-simple,
+        .goog-te-menu-value {
+            display: none !important;
+        }
+        body {
+            top: 0px !important;
+        }
+        #google_translate_element {
+            display: none;
+        }
+    </style>
+
+    <!-- Google Translate API -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+                {
+                    pageLanguage: 'en',
+                    includedLanguages: 'en,mr', // English & Marathi
+                },
+                'google_translate_element'
+            );
+        }
+
+        function toggleTranslation() {
+            const select = document.querySelector("#google_translate_element select");
+            if (select) {
+                if (select.value === "en") {
+                    select.value = "mr"; // Switch to Marathi
+                } else {
+                    select.value = "en"; // Switch to English
+                }
+                select.dispatchEvent(new Event("change")); // Trigger translation
+            }
+        }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-orange-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">CulTour Maharashtra</a>
+            <div class="flex items-center space-x-4">
+                <div class="space-x-4" id="nav-links">
+                    <!-- Dynamic navigation links -->
+                </div>
+                <!-- 🌐 Custom Translate Button -->
+                <button onclick="toggleTranslation()" class="bg-white text-orange-600 px-4 py-2 rounded-lg font-bold hover:bg-gray-100 transition">
+                    🌐 Translate
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hidden Google Translate Element -->
+    <div id="google_translate_element"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-32">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-6 drop-shadow-lg">Discover Maharashtra's Rich Culture</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto drop-shadow-lg">Connect with local guides who know the hidden gems, cultural heritage, and authentic experiences of Maharashtra.</p>
+            <div class="space-x-4">
+                <a href="register.html" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Get Started</a>
+                <a href="#featured-guides" class="bg-white hover:bg-gray-100 text-orange-600 font-bold py-3 px-6 rounded-lg transition duration-300">Explore Guides</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Why Choose CulTour Maharashtra?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-orange-50 p-6 rounded-lg shadow-md">
+                    <div class="text-orange-600 text-4xl mb-4">🧭</div>
+                    <h3 class="text-xl font-bold mb-2">Local Expertise</h3>
+                    <p class="text-gray-700">Our guides are locals with deep knowledge of Maharashtra's culture, history, and hidden spots.</p>
+                </div>
+                <div class="bg-orange-50 p-6 rounded-lg shadow-md">
+                    <div class="text-orange-600 text-4xl mb-4">🗓️</div>
+                    <h3 class="text-xl font-bold mb-2">Flexible Booking</h3>
+                    <p class="text-gray-700">Choose your preferred date, time, and group size for a personalized experience.</p>
+                </div>
+                <div class="bg-orange-50 p-6 rounded-lg shadow-md">
+                    <div class="text-orange-600 text-4xl mb-4">🌟</div>
+                    <h3 class="text-xl font-bold mb-2">Authentic Experiences</h3>
+                    <p class="text-gray-700">Immerse yourself in authentic local experiences beyond typical tourist attractions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Guides Section -->
+    <section id="featured-guides" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Guides</h2>
+            <div id="guides-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Loading placeholders -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
+                    <div class="h-48 bg-gray-300"></div>
+                    <div class="p-6">
+                        <div class="h-6 bg-gray-300 rounded w-3/4 mb-4"></div>
+                        <div class="h-4 bg-gray-300 rounded w-full mb-2"></div>
+                        <div class="h-4 bg-gray-300 rounded w-5/6"></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
+                    <div class="h-48 bg-gray-300"></div>
+                    <div class="p-6">
+                        <div class="h-6 bg-gray-300 rounded w-3/4 mb-4"></div>
+                        <div class="h-4 bg-gray-300 rounded w-full mb-2"></div>
+                        <div class="h-4 bg-gray-300 rounded w-5/6"></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
+                    <div class="h-48 bg-gray-300"></div>
+                    <div class="p-6">
+                        <div class="h-6 bg-gray-300 rounded w-3/4 mb-4"></div>
+                        <div class="h-4 bg-gray-300 rounded w-full mb-2"></div>
+                        <div class="h-4 bg-gray-300 rounded w-5/6"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Popular Destinations</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-cover bg-center h-64 rounded-lg shadow-md flex items-end" style="background-image: url('https://images.unsplash.com/photo-1570168007204-dfb528c6958f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="bg-black bg-opacity-50 w-full p-4 rounded-b-lg">
+                        <h3 class="text-white font-bold text-xl">Mumbai</h3>
+                    </div>
+                </div>
+                <div class="bg-cover bg-center h-64 rounded-lg shadow-md flex items-end" style="background-image: url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="bg-black bg-opacity-50 w-full p-4 rounded-b-lg">
+                        <h3 class="text-white font-bold text-xl">Pune</h3>
+                    </div>
+                </div>
+                <div class="bg-cover bg-center h-64 rounded-lg shadow-md flex items-end" style="background-image: url('https://images.unsplash.com/photo-1623075799415-3caa6c8db9c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="bg-black bg-opacity-50 w-full p-4 rounded-b-lg">
+                        <h3 class="text-white font-bold text-xl">Aurangabad</h3>
+                    </div>
+                </div>
+                <div class="bg-cover bg-center h-64 rounded-lg shadow-md flex items-end" style="background-image: url('https://images.unsplash.com/photo-1629196914168-3100be76b751?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="bg-black bg-opacity-50 w-full p-4 rounded-b-lg">
+                        <h3 class="text-white font-bold text-xl">Lonavala</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-orange-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Ready to Explore Maharashtra?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Join CulTour Maharashtra today and discover the authentic experiences with our local guides.</p>
+            <div class="space-x-4">
+                <a href="register.html" class="bg-white hover:bg-gray-100 text-orange-600 font-bold py-3 px-6 rounded-lg transition duration-300">Sign Up Now</a>
+                <a href="login.html" class="bg-transparent hover:bg-orange-700 border-2 border-white text-white font-bold py-3 px-6 rounded-lg transition duration-300">Login</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-4">CulTour Maharashtra</h3>
+                    <p class="text-gray-400">Connecting tourists with authentic local experiences.</p>
+                </div>
+                <div class="mb-6 md:mb-0">
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white">Login</a></li>
+                        <li><a href="register.html" class="text-gray-400 hover:text-white">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <p class="text-gray-400">Email: info@cultourmaharashtra.com</p>
+                    <p class="text-gray-400">Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 CulTour Maharashtra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/api-helpers.js"></script>
+    <script src="scripts/api.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/main.js"></script>
+    <script>
+        // Fetch and display featured guides
+        async function loadFeaturedGuides() {
+            try {
+                const guidesContainer = document.getElementById('guides-container');
+                const response = await guideAPI.listGuides();
+                
+                if (response.success && response.data && response.data.length > 0) {
+                    guidesContainer.innerHTML = '';
+                    const guides = response.data.slice(0, 3);
+                    
+                    guides.forEach(guide => {
+                        const categories = (guide.tour_categories || '').split(',').map(cat => cat.trim());
+                        const languages = (guide.languages || '').split(',').map(lang => lang.trim());
+                        
+                        const guideCard = document.createElement('div');
+                        guideCard.className = 'bg-white rounded-lg shadow-md overflow-hidden';
+                        guideCard.innerHTML = `
+                            <div class="bg-orange-100 h-48 flex items-center justify-center">
+                                <span class="text-6xl">👨‍🏫</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2">${guide.name || 'Guide Name'}</h3>
+                                <p class="text-gray-600 mb-4">${guide.region || 'Region'}</p>
+                                <div class="mb-4">
+                                    <p class="text-sm text-gray-700"><strong>Specializes in:</strong> ${categories.join(', ') || 'Various tours'}</p>
+                                    <p class="text-sm text-gray-700"><strong>Languages:</strong> ${languages.join(', ') || 'Multiple languages'}</p>
+                                    <p class="text-sm text-gray-700"><strong>Rate:</strong> ₹${guide.hourly_rate || '0'}/hour</p>
+                                </div>
+                                <a href="login.html" class="block text-center bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-4 rounded transition duration-300">
+                                    Book Now
+                                </a>
+                            </div>
+                        `;
+                        
+                        guidesContainer.appendChild(guideCard);
+                    });
+                } else {
+                    guidesContainer.innerHTML = `
+                        <div class="col-span-3 text-center py-8">
+                            <p class="text-gray-500">No guides available at the moment.</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading guides:', error);
+                document.getElementById('guides-container').innerHTML = `
+                    <div class="col-span-3 text-center py-8">
+                        <p class="text-red-500">Failed to load guides. Please try again later.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFeaturedGuides();
+        });
+    </script>
+</body>
+</html>
